@@ -96,33 +96,31 @@
     <header class="header-card">
       <span class="badge">Offline-First &amp; Privasi Terjaga</span>
       <h1>Kebijakan Privasi / Privacy Policy — Soeara</h1>
-      <p class="meta">Aplikasi Android <strong>com.labs.soeara</strong> • Berlaku mulai 10 Desember 2026</p>
+      <p class="meta">Aplikasi Android <strong>com.labs.soeara</strong> • Berlaku mulai 4 Desember 2026</p>
       <p>
-        Soeara dirancang agar kamu bisa melatih kemampuan berbicara tanpa wajib login, tanpa iklan, dan tanpa pelacak pihak ketiga. Halaman ini menjelaskan dengan transparan data apa yang tetap berada di perangkatmu dan kapan data dikirim atas tindakanmu sendiri.
+        Soeara dirancang agar kamu bisa melatih kejelasan bicara tanpa wajib login. Halaman ini menjelaskan dengan transparan data apa yang tetap berada di perangkatmu, kapan data dikirim atas tindakanmu sendiri, serta penggunaan iklan video opsional Google AdMob pada paket gratis.
       </p>
     </header>
 
     <section class="card">
       <h2>1. Data yang Disimpan Lokal di Perangkat</h2>
-      <p>Soeara tidak mengoperasikan server penyimpan riwayat pengguna pada versi 1.3.0. Seluruh catatan berikut disimpan secara lokal di HP milikmu:</p>
+      <p>Soeara tidak mewajibkan akun login dan menyimpan riwayat latihan secara lokal di HP milikmu:</p>
       <ul>
-        <li><strong>Riwayat Sesi &amp; Transkrip:</strong> Teks transkrip latihan, skor 3-Box, tempo bicara (WPM), jumlah kata pengisi, progres level, serta topik bebas kustom disimpan di database lokal (<code>soeara.db</code>) dan DataStore, serta dikecualikan dari Android Auto Backup maupun transfer perangkat.</li>
-        <li><strong>Rekaman Suara Sementara (Mode Dengar Ulang):</strong> Jika kamu menyalakan Mode Dengar Ulang, file audio <code>.m4a</code> disimpan sementara di cache lokal (<code>cacheDir/voice_replay</code>) dan dapat dihapus kapan saja atau otomatis dibersihkan saat sesi baru dimulai.</li>
-        <li><strong>Kartu Progres PNG:</strong> Gambar ringkasan yang kamu ekspor ke <code>cacheDir/shared_cards</code> hanya dibagikan ke aplikasi yang kamu pilih lewat Android Share Sheet.</li>
-        <li><strong>Status Akses Soeara Pro:</strong> Status pembukaan fitur penuh (<code>isProLifetimeUnlocked</code>) disimpan secara lokal di DataStore agar akses Pro tetap berjalan offline setelah pembelian diverifikasi oleh Google Play.</li>
+        <li><strong>Riwayat Sesi &amp; Progres:</strong> Teks transkrip hasil X-Ray, skor kejernihan, tempo bicara (WPM), jumlah kata pengisi, progres Program 14 Hari, serta topik bebas kustom disimpan di database lokal (<code>soeara.db</code>) dan DataStore, serta dikecualikan dari Android Auto Backup maupun transfer perangkat.</li>
+        <li><strong>Rekaman Suara Sementara:</strong> File audio <code>.m4a</code> disimpan sementara di cache lokal (<code>cacheDir/voice_replay</code>) untuk diputar ulang atau dianalisis, dan otomatis dibersihkan saat kamu menekan Rekam Ulang atau memulai sesi baru.</li>
+        <li><strong>Kartu Hasil PNG:</strong> Gambar ringkasan atau kartu Before → After yang kamu ekspor ke <code>cacheDir/shared_cards</code> hanya dibagikan ke aplikasi yang kamu pilih lewat Android Share Sheet.</li>
       </ul>
     </section>
 
     <section class="card">
       <h2>2. Penggunaan Izin &amp; Pemrosesan Eksternal Atas Tindakan Pengguna</h2>
       <ul>
-        <li><strong>Mikrofon (<code>RECORD_AUDIO</code>):</strong> Dipakai hanya saat kamu menekan tombol mulai bicara untuk mengenali ucapan lewat layanan <code>SpeechRecognizer</code> bawaan perangkat atau merekam audio lokal Mode Dengar Ulang. Tergantung pengaturan pengenalan suara sistem Android di perangkatmu, layanan <code>SpeechRecognizer</code> perangkat dapat memproses ucapan secara offline maupun lewat layanan pengenalan suara sistem (mis. Google Speech Services). Jika kamu menolak izin mikrofon, mode timer dan ketik manual tetap berjalan penuh.</li>
-        <li><strong>Kamera Depan (<code>CAMERA</code>, Opsional):</strong> Dipakai hanya saat kamu menyalakan Cermin Kamera. Preview CameraX dan deteksi wajah/postur ML Kit diproses secara on-device tanpa menyimpan foto atau merekam video.</li>
-        <li><strong>Data Operasional SDK On-Device (ML Kit Face Detection):</strong> Fitur Cermin Kamera memakai pustaka Google ML Kit (<code>com.google.mlkit:face-detection</code>). Gambar kamera tidak pernah diunggah, namun SDK ML Kit dan transport Google terkait dapat mengirim telemetri teknis non-konten (seperti info perangkat/aplikasi, versi SDK, serta metrik inisialisasi dan performa API) ke Google untuk keandalan layanan, bukan untuk iklan atau pelacakan profil. Detail resmi tersedia di <a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener noreferrer">Android Data Disclosure ML Kit</a>.</li>
-        <li><strong>Fitur Opsional AI Coach (BYOK, <code>INTERNET</code>):</strong> Soeara tidak mengirim riwayat latihanmu ke server kami. Fitur AI Coach hanya mengirim pertanyaan dan teks transkrip sesi aktif melalui HTTPS langsung ke endpoint provider AI pilihanmu (Google Gemini, SumoPod, NineRouter, OpenRouter, atau host HTTPS/localhost kustom) saat kamu secara sadar mengisi API key milikmu dan menekan tombol "Bedah Persuasi dengan AI".</li>
-        <li><strong>Keamanan Kredensial BYOK:</strong> API key diikat per provider dan origin (<code>scheme://host:port</code>) serta dienkripsi dengan Android Keystore / <code>EncryptedSharedPreferences</code> (AES-256) dan dikecualikan dari backup sistem.</li>
-        <li><strong>Pembelian Dalam Aplikasi (Google Play Billing):</strong> Pembelian satu kali <em>Soeara Pro Lifetime</em> (<code>soeara_pro_lifetime</code>) maupun pemulihan pembelian (<em>Restore Purchase</em>) diproses sepenuhnya oleh sistem Google Play Store. Soeara tidak mengakses atau menyimpan detail kartu kredit maupun informasi pembayaran pribadimu.</li>
-        <li><strong>Ulasan Dalam Aplikasi (Google Play In-App Review):</strong> Permintaan rating/ulasan resmi menggunakan Google Play In-App Review API yang berkomunikasi langsung dengan aplikasi Google Play Store di perangkatmu, tanpa mengirimkan transkrip, skor, atau riwayat latihanmu.</li>
+        <li><strong>Mikrofon (<code>RECORD_AUDIO</code>):</strong> Dipakai hanya saat kamu menekan tombol mulai rekam di Studio X-Ray Suara untuk menyimpan rekaman sementara di HP dan memutarnya kembali.</li>
+        <li><strong>X-Ray Suara AI (<code>INTERNET</code>):</strong> Hanya saat kamu secara sadar menekan tombol "Bedah Suara (X-Ray AI)", rekaman audio sementara (<code>.m4a</code>) beserta telemetri akustik dasar (durasi, rasio jeda, dan penurunan volume akhir) dikirim terenkripsi lewat HTTPS ke gateway analisis Soeara untuk menghasilkan umpan balik kejelasan bicara (artikulasi, tempo, gumam, dan terbata-bata). Audio diproses di memori secara sementara dan tidak disimpan permanen di server Soeara.</li>
+        <li><strong>ID Perangkat Anonim untuk Batas Wajar:</strong> Aplikasi membuat UUID acak lokal (bukan IMEI, email, atau identitas asli) dan mengirimkannya lewat header <code>X-Soeara-Device-Id</code> semata-mata untuk menjaga batas pemakaian wajar (rate limit) di server analisis.</li>
+        <li><strong>Iklan Video Sukarela (Google AdMob — Hanya Paket Gratis):</strong> Jika pengguna paket gratis kehabisan kuota X-Ray dan memilih menonton iklan video rewarded untuk bonus +1× analisis, Google Mobile Ads SDK (<code>com.google.android.gms:play-services-ads</code>) dapat memproses Advertising ID perangkat, alamat IP, serta metrik interaksi iklan untuk menayangkan iklan dan mencegah penipuan. Pengguna <strong>Pass 30 Hari</strong> dan <strong>Soeara Plus Tahunan</strong> bebas iklan 100%.</li>
+        <li><strong>Pembelian &amp; Langganan Google Play:</strong> Paket <strong>Pass Tuntas 30 Hari</strong> (prabayar tanpa perpanjangan otomatis) dan <strong>Soeara Plus Tahunan</strong> (perpanjangan otomatis, bisa dibatalkan kapan saja) diproses sepenuhnya oleh Google Play Billing. Soeara tidak pernah melihat atau menyimpan detail kartu maupun e-wallet kamu.</li>
+        <li><strong>Notifikasi Pengingat Harian (Opsional):</strong> Izin <code>POST_NOTIFICATIONS</code> hanya dipakai bila kamu mengaktifkan pengingat latihan harian di menu Profil.</li>
       </ul>
     </section>
 
@@ -131,25 +129,25 @@
       <p>Kamu memegang kendali penuh atas seluruh data di perangkat:</p>
       <ul>
         <li>Hapus satu sesi atau bersihkan seluruh riwayat latihan di tab <strong>Riwayat</strong>.</li>
-        <li>Hapus rekaman audio sementara melalui tombol hapus di player Mode Dengar Ulang.</li>
-        <li>Hapus API key AI yang tersimpan kapan saja di tab <strong>Pengaturan</strong>.</li>
-        <li>Menghapus aplikasi (uninstall) akan menghapus seluruh database lokal dan file cache Soeara dari perangkatmu.</li>
+        <li>Hapus rekaman audio sementara kapan saja lewat tombol tutup/rekam ulang di Studio X-Ray.</li>
+        <li>Kelola atau batalkan langganan langsung melalui halaman Google Play → Langganan.</li>
+        <li>Menghapus aplikasi (uninstall) akan menghapus seluruh database lokal, ID anonim, dan file cache Soeara dari perangkatmu.</li>
       </ul>
     </section>
 
     <section class="card">
       <h2>4. English Privacy Summary (Google Play Reviewer &amp; User Reference)</h2>
       <p>
-        <strong>Soeara</strong> (<code>com.labs.soeara</code>) is an offline-first speaking coach without ads, third-party analytics trackers, or mandatory sign-in.
+        <strong>Soeara</strong> (<code>com.labs.soeara</code>) is a local-first speaking clarity coach with no mandatory sign-in.
       </p>
       <ul>
-        <li><strong>Local Storage &amp; Backup Exclusion:</strong> Practice transcripts, 3-Box scores, custom prompts, and learning progress are stored locally on the device in Room SQLite (<code>soeara.db</code>) and DataStore, and are excluded from Android Auto Backup and device-to-device transfer rules.</li>
-        <li><strong>Audio &amp; Speech Recognition (<code>RECORD_AUDIO</code>):</strong> Audio replay recordings remain cached locally on-device and are deleted when cleared or overwritten. Live voice-to-text uses the Android system <code>SpeechRecognizer</code> service, which may process audio on-device or via the device's configured system speech service provider. Full manual typing fallback works with permission denied.</li>
-        <li><strong>Camera Mirror (<code>CAMERA</code>, optional):</strong> Uses local CameraX preview and on-device ML Kit face detection only for posture and framing guidance; zero video or images are captured or transmitted.</li>
-        <li><strong>SDK Operational Diagnostics (Google ML Kit):</strong> The optional Camera Mirror uses Google ML Kit Face Detection (<code>com.google.mlkit:face-detection</code>). While camera frames are processed strictly on-device, the bundled ML Kit / Google DataTransport SDK may send non-content technical operational diagnostics (device/app info, SDK version, and API initialization/performance metrics) to Google for reliability purposes—not for advertising or user profiling. See Google's official <a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener noreferrer">ML Kit Android Data Disclosure</a>.</li>
-        <li><strong>Optional BYOK AI Coach (<code>INTERNET</code>):</strong> Soeara operates no backend server for user history. Only when the user configures their own endpoint and API key and explicitly taps "Bedah Persuasi dengan AI", the active prompt and transcript text are transmitted over HTTPS directly to the user's selected AI provider. API keys are bound to provider + origin and stored encrypted via Android Keystore / <code>EncryptedSharedPreferences</code> (AES-256).</li>
-        <li><strong>Google Play Billing &amp; In-App Review:</strong> The one-time lifetime unlock (<code>soeara_pro_lifetime</code>) and purchase restoration are processed securely by Google Play Billing; Soeara never sees or stores payment credentials and only caches the local Pro entitlement flag in DataStore for offline access. Official rating prompts use the Google Play In-App Review API via Google Play Store on-device without transmitting practice transcripts or scores.</li>
-        <li><strong>Deletion &amp; Contact:</strong> Users can delete sessions, audio replay cache, custom prompts, and API keys anytime in-app or by uninstalling the app. Privacy inquiries: <a href="mailto:sobarnalabs@gmail.com">sobarnalabs@gmail.com</a>.</li>
+        <li><strong>Local Storage &amp; Backup Exclusion:</strong> Practice transcripts, clarity scores, custom prompts, and 14-Day Program progress are stored locally in Room SQLite (<code>soeara.db</code>) and DataStore, excluded from Android Auto Backup and device-to-device transfer rules.</li>
+        <li><strong>Microphone &amp; Temporary Audio (<code>RECORD_AUDIO</code>):</strong> Recordings stay cached locally in <code>cacheDir/voice_replay</code> and are cleared when discarded or overwritten.</li>
+        <li><strong>AI Voice X-Ray (<code>INTERNET</code>):</strong> Only when the user explicitly taps "Bedah Suara (X-Ray AI)" / "Analyze Voice (X-Ray AI)", the temporary recording and basic on-device acoustic telemetry (duration, pause ratio, final-word energy drop) are sent over HTTPS to Soeara's analysis gateway for immediate speaking clarity feedback. Audio is processed transiently in memory and is not retained permanently on Soeara's server.</li>
+        <li><strong>Anonymous Rate-Limit ID:</strong> A locally generated random UUID (<code>X-Soeara-Device-Id</code>) is sent solely to enforce server fair-use rate limits. It does not identify a person or hardware ID.</li>
+        <li><strong>Optional Rewarded Video Ads (Google AdMob — Free Tier Only):</strong> When a free-tier user chooses to watch a rewarded video ad to unlock +1 extra X-Ray credit, the Google Mobile Ads SDK (<code>com.google.android.gms:play-services-ads</code>) may process device Advertising ID, IP address, and ad interaction metrics solely for ad serving and fraud prevention. Active 30-Day Pass and Yearly subscribers experience zero ads.</li>
+        <li><strong>Google Play Billing:</strong> Prepaid 30-Day Pass (non-renewing) and Yearly Subscription (auto-renewing, cancel anytime) are handled directly by Google Play Billing.</li>
+        <li><strong>Deletion &amp; Contact:</strong> Users can delete sessions, audio cache, and custom prompts anytime in-app or by uninstalling the app. Privacy inquiries: <a href="mailto:sobarnalabs@gmail.com">sobarnalabs@gmail.com</a>.</li>
       </ul>
     </section>
 
